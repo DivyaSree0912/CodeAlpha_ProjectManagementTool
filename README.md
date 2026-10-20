@@ -1,187 +1,77 @@
-# 🚀 Project Management Tool
+# Project Management Tool
 
-A full-stack Project Management Tool built using **MongoDB, Express.js, Node.js, HTML, CSS, and JavaScript**. The application helps users organize projects, manage tasks, track progress, and monitor workflow through a clean and interactive dashboard.
+A responsive project and task dashboard built with React, Express, and MongoDB. It supports project and task CRUD, progress tracking, search, status filters, and a persisted dark-mode preference.
 
----
+## Requirements
 
-## 📌 Features
+- Node.js 18 or newer and npm
+- MongoDB running locally or a MongoDB connection string
 
-### Project Management
+## Setup
 
-* Create new projects
-* View all projects in a centralized dashboard
-* Delete projects
-* Manage project descriptions and details
+1. Copy `backend/.env.example` to `backend/.env` and configure `MONGO_URI` and a private `JWT_SECRET`. Do not commit `.env`.
+2. Install backend packages and start the API:
 
-### Task Management
+   ```powershell
+   cd backend
+   npm install
+   npm start
+   ```
 
-* Add tasks to projects
-* Edit task information
-* Delete tasks
-* Update task status (To Do, In Progress, Completed)
+   The API listens on port `5000` by default. Set `PORT` in `backend/.env` to change it.
+3. In a separate terminal, install and start the React frontend:
 
-### Progress Tracking
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
-* Visual progress bars
-* Project completion tracking
-* Task statistics and analytics
+   Open the local Vite URL shown in the terminal. The frontend uses `http://localhost:5000` by default. To use another API URL, set `VITE_API_URL` in `frontend/.env` (for example `VITE_API_URL=http://localhost:5000`).
 
-### Dashboard Analytics
+## Frontend pages
 
-* Total Projects Counter
-* Completed Tasks Counter
-* In Progress Tasks Counter
-* To Do Tasks Counter
+- `/` — dashboard statistics and recent projects
+- `/projects` — create, search, filter, and manage projects and tasks
+- `/projects/:projectId` — edit a project and manage its tasks
+- `/tasks` — search and filter tasks across projects
 
-### Search & Filtering
+## API endpoints
 
-* Search projects by title
-* Filter tasks by status
-* Quick project navigation
+All request/response bodies use JSON. Errors use `{ "message": "..." }`.
 
-### User Experience
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API health message |
+| POST | `/api/auth/register` | Register a user (`name`, `email`, `password`; password must be at least 8 characters) |
+| POST | `/api/auth/login` | Log in (`email`, `password`); returns a JWT |
+| GET | `/api/projects` | List projects |
+| POST | `/api/projects/create` | Create a project (`title`, `description`) |
+| PUT | `/api/projects/update/:id` | Update a project (`title`, `description`) |
+| DELETE | `/api/projects/delete/:id` | Delete a project and its tasks |
+| POST | `/api/tasks/create` | Create a task (`title`, optional `description`, `projectId`) |
+| GET | `/api/tasks/project/:projectId` | List tasks for a project |
+| PUT | `/api/tasks/update/:id` | Change task status (`To Do`, `In Progress`, or `Completed`) |
+| PUT | `/api/tasks/edit/:id` | Edit task title and description |
+| DELETE | `/api/tasks/delete/:id` | Delete a task |
 
-* Responsive Design
-* Dark Mode Support
-* Toast Notifications
-* Modern and Clean UI
+Invalid input returns `400`, missing resources/routes return `404`, duplicate users return `409`, and unauthenticated login failures return `401`.
 
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-* HTML5
-* CSS3
-* JavaScript (ES6)
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MongoDB
-
----
-
-## 📷 Screenshots
-
-### Dashboard Overview
-
-![Dashboard Overview](screenshots/dashboard-overview.png)
-
-### Dashboard in Dark Mode
-
-![Dashboard Dark Mode](screenshots/dashboard-overview-withdarkmode.png)
-
-### Project Overview
-
-![Project Overview](screenshots/project-overview.png)
-
-### Status Filter
-
-![Status Filter](screenshots/status-filter.png)
-
-### Search Projects
-
-![Search Projects](screenshots/search-projects.png)
-
----
-
-## ⚙️ Installation
-
-### Clone the Repository
-
-```bash
-git clone <repository-url>
-```
-
-### Navigate to the Project Folder
-
-```bash
-cd Project-Management-Tool
-```
-
-### Install Backend Dependencies
-
-```bash
-cd backend
-npm install
-```
-
-### Start the Backend Server
-
-```bash
-npm start
-```
-
-### Run the Frontend
-
-Open the `frontend/index.html` file using **Live Server**.
-
----
-
-## 📂 Project Structure
+## Project structure
 
 ```text
-Project-Management-Tool
-│
-├── backend
-│   ├── config
-│   ├── controllers
-│   ├── models
-│   ├── routes
-│   ├── package.json
-│   └── server.js
-│
-├── frontend
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── screenshots
-│   ├── dashboard-overview.png
-│   ├── dashboard-overview-withdarkmode.png
-│   ├── project-overview.png
-│   ├── status-filter.png
-│   └── search-projects.png
-│
-└── README.md
+backend/
+  middleware/     Shared input validation and error handling
+  models/         Mongoose User, Project, and Task models
+  routes/         Auth, project, and task API routes
+frontend/
+  src/
+    components/   Reusable React UI components
+    pages/        Dashboard, projects, project detail, and tasks
+  style.css       Existing responsive dashboard styles
+screenshots/
 ```
 
----
+## Existing screenshots
 
-## 🎯 Future Enhancements
-
-* User Authentication
-* Team Collaboration
-* Due Date Management
-* Email Notifications
-* File Attachments
-* Advanced Analytics and Reports
-
----
-
-## 📚 Learning Outcomes
-
-This project helped me gain practical experience in:
-
-* Full-Stack Web Development
-* REST API Development
-* CRUD Operations
-* MongoDB Integration
-* Frontend & Backend Communication
-* Responsive UI Design
-* Project Organization and Workflow Management
-
----
-
-## 👩‍💻 Author
-
-### DADI DIVYA SREE
-
-Developed as part of my Full-Stack Web Development learning journey and internship experience.
-
+The `screenshots/` folder contains example dashboard, project, search, and filter views.

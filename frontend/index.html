@@ -1,125 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
     <title>Project Management Tool</title>
-
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div class="container">
-
-        <header class="dashboard-header">
-
-            <div>
-                <h1>Project Management Dashboard</h1>
-                <p>
-                    Track projects, tasks and progress
-                </p>
-            </div>
-
-            <button id="themeToggle" onclick="toggleTheme()">
-                🌙 Dark Mode
-            </button>
-
-        </header>
-
-        <div class="stats">
-
-            <div class="stat-card">
-                <h2 id="projectCount">0</h2>
-                <p>Projects</p>
-            </div>
-
-            <div class="stat-card">
-                <h2 id="completedCount">0</h2>
-                <p>Completed</p>
-            </div>
-
-            <div class="stat-card">
-                <h2 id="progressCount">0</h2>
-                <p>In Progress</p>
-            </div>
-
-            <div class="stat-card">
-                <h2 id="todoCount">0</h2>
-                <p>To Do</p>
-            </div>
-
-        </div>
-
-        <section class="card">
-
-            <h2>Create Project</h2>
-
-            <input
-                type="text"
-                id="projectTitle"
-                placeholder="Project Title"
-            >
-
-            <textarea
-                id="projectDescription"
-                placeholder="Project Description"
-            ></textarea>
-
-            <button onclick="createProject()">
-                Create Project
-            </button>
-
-        </section>
-
-        <div class="card">
-
-            <h2>🔍 Search Projects</h2>
-
-            <input
-                type="text"
-                id="searchProject"
-                placeholder="Search by project title..."
-            />
-
-            <button onclick="loadProjects()">
-                Search
-            </button>
-
-        </div>
-
-        <div class="filter-box">
-
-            <select id="statusFilter"
-                onchange="loadProjects()">
-
-                <option value="All">
-                    All Tasks
-                </option>
-
-                <option value="To Do">
-                    To Do
-                </option>
-
-                <option value="In Progress">
-                    In Progress
-                </option>
-
-                <option value="Completed">
-                    Completed
-                </option>
-
-            </select>
-
-        </div>
-
-        <section id="projectsContainer">
-
-        </section>
-
-    </div>
-
-<div id="toast"></div>
-<script src="script.js"></script>
-
-</body>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
